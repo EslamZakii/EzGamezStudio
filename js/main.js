@@ -149,3 +149,33 @@ if (matchMedia('(hover:hover)').matches) {
   // pause video when scrolled away
   new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) video.pause(); }), { threshold: 0.2 }).observe(stage);
 })();
+
+// Scroll progress bar
+(() => {
+  const bar = document.getElementById('progress');
+  if (!bar) return;
+  const upd = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+})();
+
+// Spotlight on feature cards
+document.querySelectorAll('.feat').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}));
+
+// Text-decode effect on eyebrows when they scroll into view
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&@';
+  const run = el => {
+    const txt = el.dataset.txt; let n = 0;
+    const id = setInterval(() => {
+      el.textContent = txt.split('').map((ch, i) => ch === ' ' || i < n ? ch : chars[Math.floor(Math.random() * chars.length)]).join('');
+      if ((n += 0.7) >= txt.length) { el.textContent = txt; clearInterval(id); }
+    }, 35);
+  };
+  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); o.unobserve(e.target); } }), { threshold: 0.6 });
+  document.querySelectorAll('.section .eyebrow').forEach(el => { el.dataset.txt = el.textContent; o.observe(el); });
+})();
