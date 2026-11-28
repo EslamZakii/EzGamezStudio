@@ -110,3 +110,42 @@ if (matchMedia('(hover:hover)').matches) {
   btn.addEventListener('click', start);
   draw();
 })();
+
+// Cursor glow
+(() => {
+  const c = document.getElementById('cursor');
+  if (!c || !matchMedia('(hover:hover)').matches) return;
+  addEventListener('pointermove', e => { c.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; c.classList.add('on'); });
+  document.addEventListener('pointerleave', () => c.classList.remove('on'));
+})();
+
+// Game showcase slider (key art + gameplay prototype video)
+(() => {
+  const stage = document.getElementById('stage');
+  if (!stage) return;
+  const slides = [...stage.querySelectorAll('.slide')];
+  const tabs = [...document.querySelectorAll('#tabs button')];
+  const video = document.getElementById('proto');
+  let i = 0;
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    tabs.forEach((t, k) => t.classList.toggle('on', k === i));
+    const isVideo = slides[i].contains(video);
+    stage.classList.toggle('video', isVideo);
+    if (isVideo) { const p = video.play(); if (p) p.catch(() => {}); } else video.pause();
+  }
+  stage.querySelector('.prev').addEventListener('click', () => go(i - 1));
+  stage.querySelector('.next').addEventListener('click', () => go(i + 1));
+  tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+  let x0 = null;
+  stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  addEventListener('keydown', e => {
+    const r = stage.getBoundingClientRect();
+    if (r.top > innerHeight || r.bottom < 0) return;
+    if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1);
+  });
+  // pause video when scrolled away
+  new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) video.pause(); }), { threshold: 0.2 }).observe(stage);
+})();

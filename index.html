@@ -19,6 +19,8 @@
   </script>
 </head>
 <body>
+  <div class="intro" id="intro" aria-hidden="true"><img src="assets/logo.webp" alt=""><div class="bar"><i></i></div></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
   <canvas id="bg" aria-hidden="true"></canvas>
 
   <header class="nav" id="nav">
@@ -38,6 +40,7 @@
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
+        <a class="pill" href="#games"><b></b>Now building: Space Cleaner <span>▸</span></a>
         <p class="eyebrow">Indie game studio</p>
         <h1>Easy to play.<br><span class="red">Hard to master.</span></h1>
         <p class="lead">We build games you can learn in ten seconds and chase mastery of for ten years.</p>
@@ -49,27 +52,50 @@
       <a class="scroll-hint" href="#games" aria-label="Scroll down"><span></span></a>
     </section>
 
+    <div class="marquee" aria-hidden="true"><div class="track">
+      <span>Easy to play</span><i>✦</i><span>Hard to master</span><i>✦</i><span>Space Cleaner — in development</span><i>✦</i><span>No pay-to-win</span><i>✦</i>
+      <span>Easy to play</span><i>✦</i><span>Hard to master</span><i>✦</i><span>Space Cleaner — in development</span><i>✦</i><span>No pay-to-win</span><i>✦</i>
+    </div></div>
+
     <section id="games" class="section">
       <div class="head">
-        <p class="eyebrow">Our games</p>
+        <p class="eyebrow">Our game</p>
         <h2>Pick up. <span class="red">Play.</span> Obsess.</h2>
       </div>
-      <article class="featured tilt">
-        <div class="shot">
-          <img src="assets/space-cleaner.webp" alt="Space Cleaner gameplay: two orbs linked by a red laser in an asteroid field" loading="lazy">
+      <article class="featured" id="showcase">
+        <div class="stage-wrap">
+          <div class="stage" id="stage">
+            <figure class="slide active" data-name="Key art">
+              <img src="assets/space-cleaner.webp" alt="Space Cleaner: two ships linked by a red laser in an asteroid field">
+            </figure>
+            <figure class="slide" data-name="Gameplay prototype">
+              <video id="proto" controls muted loop playsinline preload="none" poster="assets/video/space-cleaner-poster.webp">
+                <source src="assets/video/space-cleaner-gameplay.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <button class="nav-btn prev" aria-label="Previous slide">‹</button>
+            <button class="nav-btn next" aria-label="Next slide">›</button>
+            <span class="live"><b></b>Prototype build</span>
+          </div>
+          <div class="tabs" id="tabs" role="tablist">
+            <button role="tab" class="on">01 Key art</button>
+            <button role="tab">02 Gameplay prototype</button>
+          </div>
         </div>
         <div class="info">
           <p class="eyebrow">Now in development</p>
-          <h3>Space Cleaner</h3>
-          <p>Control two ships at once, link them with a laser and sweep the asteroid field clean. One thumb per ship, easy to learn, brutal to perfect. Chase your combo in Endless mode.</p>
-          <ul class="ticks">
-            <li>Dual-ship touch controls</li>
-            <li>Endless mode with combos and score</li>
-            <li>Power-up cells and 3-life survival</li>
-          </ul>
+          <h3 class="glitch" data-text="Space Cleaner">Space Cleaner</h3>
+          <p>Fly two ships at once, link them with a laser and sweep the asteroid field clean. Easy to learn in seconds, brutal to perfect. Chain combos, survive the waves and chase the top of Endless mode.</p>
           <a href="#contact" class="btn primary">Get notified</a>
         </div>
       </article>
+
+      <div class="features">
+        <div class="feat"><i class="ico ico-link"></i><h4>Dual-ship control</h4><p>One thumb per ship. The laser between them is your weapon.</p></div>
+        <div class="feat"><i class="ico ico-wave"></i><h4>Endless waves</h4><p>Enemy waves escalate. How long can you hold the line?</p></div>
+        <div class="feat"><i class="ico ico-combo"></i><h4>Combo scoring</h4><p>Chain kills for multipliers. Skill, not spending, sets your rank.</p></div>
+        <div class="feat"><i class="ico ico-cell"></i><h4>Power cells</h4><p>Grab energy cells mid-fight for upgrades and extra lives.</p></div>
+      </div>
     </section>
 
     <section id="play" class="section split">
